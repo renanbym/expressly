@@ -46,7 +46,7 @@ export class Router<
       await this.runRequestHandlers(req as Req, res as Res);
     } catch (err) {
       // Add default error handler.
-      this.use(this.defaultErrorHandler);
+      this.use(this.defaultErrorHandler.bind(this));
       // Run error handler stack.
       await this.runErrorHandlers(err, req as Req, res as Res);
     }
